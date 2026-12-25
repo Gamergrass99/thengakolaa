@@ -49,11 +49,12 @@ const PHONE = {
   ssao: false,
 };
 
-// Aggressive profile for low-end Android devices.
+// Aggressive profile for low-end Android devices. Render at 30 FPS to reduce
+// sustained CPU/GPU load and heat; input polling remains at the display refresh rate.
 const LOW_END_PHONE = {
   displayScale: 0.5,
   shadowDetail: 0.5,
-  flipInterval: 1,
+  flipInterval: 2,
 
   shaderLod: 2,
   sceneComplexity: 0,
