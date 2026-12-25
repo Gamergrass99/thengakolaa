@@ -28,6 +28,7 @@ import { Fireworks } from './fireworks.js';
 import { hasAncestor, sceneryLights, sceneryMaterials, slide } from './level-look.js';
 import { TipPoster } from './poster.js';
 import { REFLECTED, Water } from './water.js';
+import { touchFirst } from './device.js';
 
 THREE.ColorManagement.enabled = false;
 
@@ -35,7 +36,8 @@ const FOV = 66;                 // vertical field of view, measured from the gam
 
 export class TitleBackground {
   constructor(canvas) {
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    // Mobile GPUs already render at a reduced display scale; avoid the extra MSAA cost there.
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: !touchFirst, powerPreference: 'high-performance' });
     this.renderer.outputColorSpace = THREE.LinearSRGBColorSpace;    // no conversion: see above
     // three.js reads back every new shader's logs to report errors, which waits for the compile
     // to finish (a stall): only when developing (?dev in the address)

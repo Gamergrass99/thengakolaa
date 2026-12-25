@@ -515,8 +515,10 @@ export class Race {
     const dt = this.paused ? 0 : Math.min(now - this.last, this.world ? this.world.maxSubSteps * this.world.fixedStep : 0.1);
     this.last = now;
     this.frameAt = now;                // online: the moment the frame's time ends (net-race.js's clock)
-    if (this.phase === 'loading') return;
-    if (!this.paused) for (let i = 0; i < this.timeScale; i++) this.#update(dt);
+    // A quick race pause freezes the picture. Skip simulation, effects, shadow passes and
+    // WebGL rendering until resumed; the canvas retains its last completed frame.
+    if (this.phase === 'loading' || this.paused) return;
+    for (let i = 0; i < this.timeScale; i++) this.#update(dt);
     for (const r of this.racers) r.sync(this.world.alpha, dt);
     this.ragdolls.update();
     if (this.phase !== 'intro' && !this.paused) {
